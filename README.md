@@ -28,3 +28,14 @@ Run the script using the following arguments:
 
 ### GUI
 Simply run the executable/GUI script and follow the interface prompts to select your copied `.fdb` file, set your parameters, and generate the Excel file.
+
+## 🔧 Firebird Database Drivers (Required)
+Accurate 3 runs on an old firebird database. To allow Python's `fdb` library to read the `.fdb` file without installing a full Firebird SQL Server, you must use the embedded drivers.
+
+**Setup Instructions:**
+1. Download **Firebird 2.1.7 Embedded** (`Firebird-2.1.7.18553-0_Win32_embed.zip`) from the [official FirebirdSQL archive](https://www.firebirdsql.org/en/firebird-2-1/).
+2. Locate the following three files and extract them to the exact same directory as this Python script:
+   - `icuuc30.dll`
+   - `icudt30.dll`
+   - `fbembed.dll`
+3. **Crucial Step:** Rename `fbembed.dll` to `fbclient.dll`.
