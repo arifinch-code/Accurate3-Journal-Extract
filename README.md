@@ -4,8 +4,11 @@ A Python script to extract General Ledger (GL) journal data directly from Accura
 
 Available in command line and GUI flavors for you convenience.
 
-## Why this exists
-This was created out of necessity. The native Accurate 3 Excel export is notoriously slow on large databases, frequently crashes, and outputs bloated files with empty rows and columns that require manual cleanup. This script bypasses the native UI to extract the data quickly and cleanly.
+## The Problem It Solved
+Used to reconcile 200,000+ historical journal entries spanning 16 years of unreconciled accounts, restoring ledger integrity for audit readiness. Data is then fed into an Excel macro to simplify reconciliation.
+
+## Why this is necessary
+This was created out of necessity. The native Accurate 3 Excel export is notoriously slow on large databases, frequently crashes (i think because of memory it requires for large Excel reports), and outputs bloated files with empty rows and columns that require manual cleanup. This script bypasses the native UI to extract the data quickly and cleanly.
 
 Feel free to modify this code or integrate it into your own ETL pipelines.
 
@@ -28,6 +31,14 @@ Run the script using the following arguments:
 
 ### GUI
 Simply run the executable/GUI script and follow the interface prompts to select your copied `.fdb` file, set your parameters, and generate the Excel file.
+
+### Compiled EXE file release
+There is a compiled EXE available in the releases section, It is bundled with all necessary Firebird 2.1.7 DLLs and the Python environment so you can run it on Windows without installing Python.
+
+⚠️ Note on Antivirus & Security
+Because this tool is compiled into a single executable using PyInstaller, it extracts temporary files at runtime to operate. Windows Defender or corporate endpoint security (like CrowdStrike) will likely flag it as an "unrecognized app" or a false positive.
+
+If you are in doubt, or if you are restricted by corporate IT policies, simply ignore this .exe and run the raw Python script provided in the main repository instead.
 
 ## 🔧 Firebird Database Drivers (Required)
 Accurate 3 runs on an old firebird database. To allow Python's `fdb` library to read the `.fdb` file without installing a full Firebird SQL Server, you must use the embedded drivers.
